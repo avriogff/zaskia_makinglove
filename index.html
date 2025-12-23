@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaskia Making Love | The Art of Passion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cinzel:wght@400;600&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'passion-red': '#8a0a18',
+                        'passion-light': '#dc2626',
+                        'midnight': '#050203',
+                        'charcoal': '#120f10',
+                        'gold-accent': '#d4af37',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        display: ['"Cinzel"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { 
+            background-color: #050203; 
+            color: #e2e2e2;
+            cursor: none; 
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        
+        ::selection { background: #8a0a18; color: white; }
+
+        /* --- PRELOADER --- */
+        #preloader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; z-index: 9999;
+            display: flex; justify-content: center; align-items: center;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+        .pulse-loader {
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            background: #8a0a18;
+            box-shadow: 0 0 0 rgba(138, 10, 24, 0.4);
+            animation: pulse-red 2s infinite;
+        }
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(138, 10, 24, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(138, 10, 24, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(138, 10, 24, 0); }
+        }
+
+        /* --- CUSTOM CURSOR --- */
+        .cursor-dot, .cursor-outline {
+            position: fixed; top: 0; left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%; z-index: 9999;
+            pointer-events: none;
+            mix-blend-mode: exclusion;
+        }
+        .cursor-dot { width: 8px; height: 8px; background-color: #ff0033; }
+        .cursor-outline {
+            width: 40px; height: 40px;
+            border: 1px solid rgba(255, 0, 51, 0.5);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+        body:hover .cursor-outline { width: 60px; height: 60px; border-color: #fff; }
+
+        /* --- UI COMPONENTS --- */
+        .glass-dark {
+            background: rgba(20, 10, 10, 0.9);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+        }
+
+        .card-zoom { overflow: hidden; }
+        .card-zoom img, .card-zoom iframe { transition: transform 1.2s ease; }
+        .card-zoom:hover img { transform: scale(1.15); }
+        
+        .text-glow { text-shadow: 0 0 20px rgba(220, 38, 38, 0.5); }
+
+        .reveal {
+            opacity: 0; transform: translateY(40px);
+            transition: all 1.2s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- MODAL STYLE --- */
+        #access-modal {
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        #access-modal.hidden-modal { opacity: 0; visibility: hidden; pointer-events: none; }
+        #access-modal.show-modal { opacity: 1; visibility: visible; pointer-events: auto; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div id="preloader">
+        <div class="pulse-loader"></div>
+    </div>
+
+    <div class="cursor-dot hidden md:block"></div>
+    <div class="cursor-outline hidden md:block"></div>
+
+    <nav id="navbar" class="fixed w-full z-50 px-6 py-6 flex items-center justify-between transition-all duration-300 bg-gradient-to-b from-black/80 to-transparent">
+        <h1 class="text-xl md:text-2xl font-display font-bold tracking-[0.1em] text-white cursor-pointer hover:text-passion-light transition-colors">
+            ZASKIA <span class="text-passion-light">×</span> LOVE
+        </h1>
+        
+        <div class="hidden md:flex space-x-8 text-[10px] font-bold tracking-[0.3em] text-gray-400 uppercase">
+            <button onclick="requestAccess('https://drive.google.com/drive/folders/1WZ3RQ5jgUbqp9uwBKX-DE9082hZvtAKn?usp=drive_link')" class="hover:text-white transition group relative">
+                Gallery <span class="absolute -bottom-2 left-0 w-0 h-[1px] bg-passion-light transition-all group-hover:w-full"></span>
+            </button>
+            <button onclick="requestAccess('https://drive.google.com/drive/folders/1p3k5qNpbzM7zkwHqkHsybEm_AHsXvl0v?usp=drive_link')" class="hover:text-white transition group relative">
+                Videos <span class="absolute -bottom-2 left-0 w-0 h-[1px] bg-passion-light transition-all group-hover:w-full"></span>
+            </button>
+        </div>
+
+        <button onclick="requestAccess('https://drive.google.com/drive/folders/1p3k5qNpbzM7zkwHqkHsybEm_AHsXvl0v?usp=drive_link')" class="border border-white/20 hover:border-passion-light hover:bg-passion-red/20 text-white px-6 py-2 rounded-sm text-[10px] font-bold tracking-widest transition-all">
+            VIP LOGIN
+        </button>
+    </nav>
+
+    <header class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 w-full h-full">
+            <img src="https://drive.google.com/thumbnail?id=1itd3kTvIfZ4b0eOEkAz62pxszCXZsbeI&sz=w1920" 
+                 alt="Zaskia Hero" 
+                 class="w-full h-full object-cover opacity-60 scale-105"
+                 id="hero-img">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#050203] via-[#050203]/40 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 mt-10">
+            <div class="reveal">
+                <p class="text-gold-accent text-xs font-bold tracking-[0.5em] uppercase mb-4 animate-pulse">
+                    The Intimate Collection
+                </p>
+            </div>
+            
+            <h2 class="reveal text-5xl md:text-8xl lg:text-9xl font-serif italic leading-none mb-8 text-white mix-blend-overlay text-glow">
+                Zaskia <br> <span class="text-passion-light font-display not-italic">Making Love</span>
+            </h2>
+
+            <p class="reveal text-gray-300 text-sm md:text-lg mb-12 max-w-xl mx-auto font-light leading-relaxed tracking-wide italic border-l-2 border-passion-light pl-6 text-left glass-dark p-6 rounded-r-lg">
+                "Here, clothes are merely obstacles. Every sigh is a melody, and every touch of skin is a promise of endless pleasure. Welcome to my wettest and most intimate world."
+            </p>
+            
+            <div class="reveal flex flex-col md:flex-row justify-center gap-6">
+                <button onclick="requestAccess('https://drive.google.com/drive/folders/1p3k5qNpbzM7zkwHqkHsybEm_AHsXvl0v?usp=drive_link')" class="bg-passion-red text-white px-12 py-4 rounded-full font-bold text-xs tracking-widest hover:bg-white hover:text-black transition-all shadow-[0_0_20px_rgba(138,10,24,0.5)]">
+                    WATCH ME
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-24 px-6 lg:px-32 relative bg-midnight text-center">
+        <div class="reveal max-w-4xl mx-auto">
+            <h3 class="font-display text-3xl md:text-4xl text-white mb-10"><i class="fas fa-quote-left text-passion-red text-xl align-top mr-2"></i> The Unspoken Ecstasy</h3>
+            <p class="font-serif text-xl md:text-2xl text-gray-400 leading-relaxed mb-8">
+                Sex is not just a meeting of two bodies. It is the moment when our breaths race together, sweat mingling into one intoxicating aroma.
+            </p>
+            <p class="font-serif text-xl md:text-2xl text-gray-400 leading-relaxed">
+                I love the moment when your eyes close in pleasure, when your nails dig into my back, and our rhythm quickens until the world around us fades away. There is only me, you, and the vibration exploding at the edge of the night.
+            </p>
+        </div>
+    </section>
+
+    <section class="py-20 px-4 md:px-12 relative z-20 bg-charcoal">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+            
+            <div class="reveal md:col-span-8 card-zoom relative rounded-xl overflow-hidden h-[500px] group cursor-pointer border border-white/5">
+                <img src="https://drive.google.com/thumbnail?id=1BVU-H5ZSSwjjSIJzOv4kuUGnJmGAKiXG&sz=w1000" 
+                     class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity"
+                     alt="Soft Whispers">
+                <div class="absolute inset-0 bg-gradient-to-r from-black via-transparent to-transparent opacity-90"></div>
+                <div class="absolute bottom-10 left-10 max-w-sm">
+                    <span class="text-passion-light text-[10px] tracking-widest font-bold uppercase mb-2 block">Close Up</span>
+                    <h4 class="font-serif italic text-4xl text-white mb-4">Soft Whispers</h4>
+                    <p class="text-gray-400 text-sm mb-6 line-clamp-2">"Soft whispers in the ear that send shivers down the spine, the beginning of a tongue game that runs wild over the entire body."</p>
+                    <button onclick="requestAccess('https://drive.google.com/drive/folders/1WZ3RQ5jgUbqp9uwBKX-DE9082hZvtAKn?usp=drive_link')" class="text-white border-b border-passion-light pb-1 text-xs hover:text-passion-light transition">VIEW PHOTO COLLECTION</button>
+                </div>
+            </div>
+
+            <div class="reveal md:col-span-4 card-zoom relative rounded-xl overflow-hidden h-[500px] group cursor-pointer border border-white/5">
+                <img src="https://drive.google.com/thumbnail?id=1qhMX-pa3Ogq9yMu4KmeNxsYk8GdyJRUw&sz=w800" 
+                     class="w-full h-full object-cover"
+                     alt="Sweetest Dream">
+                <div class="absolute inset-0 bg-gradient-to-t from-passion-red/80 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-center justify-center text-center p-6">
+                    <div>
+                        <h4 class="font-serif italic text-3xl text-white mb-2">Sweetest Dream</h4>
+                        <p class="text-white/80 text-xs">"A wet dream turned into reality."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-12 mt-10 mb-6 text-center">
+                <h3 class="font-display text-2xl text-white tracking-[0.2em] uppercase border-b border-white/10 inline-block pb-4">In Motion</h3>
+                <p class="text-gray-500 text-xs mt-2">Two sides, two styles, one climax.</p>
+            </div>
+
+            <div class="reveal md:col-span-6 card-zoom relative rounded-xl overflow-hidden h-[400px] group border border-white/10 bg-black">
+                <iframe src="https://drive.google.com/file/d/1DW6xPLGJAZXYZqtiTWhYCKal9UMEMu1K/preview" class="w-full h-full pointer-events-auto" style="border:none;"></iframe>
+                <div class="absolute bottom-0 w-full bg-gradient-to-t from-black to-transparent p-6 pointer-events-none">
+                    <span class="bg-white text-black px-2 py-1 text-[9px] font-bold">OPTION 1</span>
+                    <h4 class="text-white font-serif italic text-xl mt-2">The Rhythm</h4>
+                </div>
+            </div>
+
+            <div class="reveal md:col-span-6 card-zoom relative rounded-xl overflow-hidden h-[400px] group border border-white/10 bg-black">
+                <iframe src="https://drive.google.com/file/d/1LNlpORsqeXeYiyndQ913TGPIA3K4LCY7/preview" class="w-full h-full pointer-events-auto" style="border:none;"></iframe>
+                <div class="absolute bottom-0 w-full bg-gradient-to-t from-black to-transparent p-6 pointer-events-none">
+                    <span class="bg-passion-red text-white px-2 py-1 text-[9px] font-bold">OPTION 2</span>
+                    <h4 class="text-white font-serif italic text-xl mt-2">The Climax</h4>
+                </div>
+            </div>
+
+            <div class="reveal md:col-span-12 card-zoom relative rounded-xl overflow-hidden h-[400px] group cursor-pointer mt-10 border border-white/5">
+                <img src="https://drive.google.com/thumbnail?id=1wOOnl3AMpAaSYERF2eYjfzwhbC3mWnus&sz=w1600" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all"></div>
+                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center w-full px-4">
+                    <h4 class="font-serif italic text-5xl md:text-6xl text-white mb-4 drop-shadow-lg">City Lights & Naked Skin</h4>
+                    <p class="text-gray-200 text-lg max-w-2xl mx-auto font-light mb-8 drop-shadow-md">
+                        "Behind the window facing the city, our bodies glow. Nothing is more beautiful than your silhouette on top of me, illuminated by the lights of skyscrapers."
+                    </p>
+                    <button onclick="requestAccess('https://drive.google.com/drive/folders/1WZ3RQ5jgUbqp9uwBKX-DE9082hZvtAKn?usp=drive_link')" class="bg-white/10 backdrop-blur-md border border-white text-white px-8 py-3 rounded-full hover:bg-passion-red hover:border-passion-red transition-all text-xs tracking-widest font-bold">
+                        OPEN FULL GALLERY
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 bg-[#080405] border-t border-white/5 relative z-10 text-center">
+        <h2 class="font-serif italic text-3xl text-gray-600 mb-6">Zaskia</h2>
+        <div class="flex justify-center gap-8 mb-10">
+             <i class="fab fa-twitter text-2xl text-gray-500 hover:text-passion-light transition cursor-pointer"></i>
+             <i class="fab fa-instagram text-2xl text-gray-500 hover:text-passion-light transition cursor-pointer"></i>
+             <i class="fas fa-video text-2xl text-gray-500 hover:text-passion-light transition cursor-pointer"></i>
+        </div>
+        <p class="text-[10px] text-gray-700 tracking-[0.3em] uppercase">Private Collection © 2025</p>
+    </footer>
+
+    <div class="fixed bottom-8 left-8 z-50">
+        <button id="music-btn" onclick="toggleMusic()" class="w-10 h-10 bg-white/10 backdrop-blur border border-white/20 text-white rounded-full flex items-center justify-center hover:bg-passion-red transition-colors">
+            <i class="fas fa-music text-xs"></i>
+        </button>
+        <audio id="bg-music" loop>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <div id="access-modal" onclick="handleOutsideClick(event)" class="hidden-modal fixed inset-0 z-[10000] flex items-center justify-center bg-black/90 backdrop-blur-md cursor-pointer">
+        <div onclick="event.stopPropagation()" class="glass-dark p-12 rounded-none border-l-4 border-passion-red max-w-sm w-full text-center relative cursor-auto shadow-2xl">
+            
+            <button onclick="closeModal()" class="absolute -top-4 -right-4 bg-passion-red text-white w-8 h-8 rounded-full flex items-center justify-center hover:bg-white hover:text-black transition-all z-20 shadow-lg">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <h4 class="font-display text-2xl mb-2 text-white tracking-widest mt-2">RESTRICTED</h4>
+            <p class="text-[10px] uppercase tracking-widest text-passion-light mb-8">Password Required</p>
+            
+            <div class="mb-8">
+                <input type="password" id="modal-pin" placeholder="PIN" maxlength="4"
+                    class="w-full bg-black/50 border-b border-gray-600 text-center text-white text-2xl py-2 focus:outline-none focus:border-passion-red transition-colors tracking-[0.5em]">
+            </div>
+            
+            <button onclick="verifyAccess()" class="w-full bg-passion-red text-white font-bold py-4 text-[10px] tracking-[0.3em] uppercase hover:bg-red-700 transition-all">
+                Enter Archive
+            </button>
+            <p id="modal-error" class="text-passion-light text-[10px] mt-4 hidden">WRONG PIN</p>
+            <p class="text-gray-500 text-[9px] mt-6 italic">Click outside or press ESC to cancel</p>
+        </div>
+    </div>
+
+    <script>
+        let targetUrl = ""; 
+
+        function requestAccess(url) {
+            targetUrl = url;
+            const modal = document.getElementById('access-modal');
+            modal.classList.remove('hidden-modal');
+            modal.classList.add('show-modal');
+            document.getElementById('modal-pin').value = '';
+            document.getElementById('modal-error').classList.add('hidden');
+            document.getElementById('modal-pin').focus();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('access-modal');
+            modal.classList.remove('show-modal');
+            modal.classList.add('hidden-modal');
+        }
+
+        function handleOutsideClick(event) {
+            if (event.target.id === 'access-modal') {
+                closeModal();
+            }
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                closeModal();
+            }
+        });
+
+        function verifyAccess() {
+            const input = document.getElementById('modal-pin').value;
+            const errorMsg = document.getElementById('modal-error');
+            
+            // PASSWORD: 2143
+            if(input === "2143") {
+                window.open(targetUrl, '_blank'); 
+                closeModal();
+            } else {
+                errorMsg.classList.remove('hidden');
+                document.getElementById('modal-pin').classList.add('animate-pulse');
+                setTimeout(() => {
+                    document.getElementById('modal-pin').classList.remove('animate-pulse');
+                }, 1000);
+            }
+        }
+
+        document.getElementById("modal-pin").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") verifyAccess();
+        });
+
+        // Preloader Logic
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            setTimeout(() => {
+                preloader.style.opacity = '0';
+                preloader.style.visibility = 'hidden';
+            }, 1200);
+        });
+
+        // Custom Cursor Logic
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        window.addEventListener('mousemove', (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+            cursorOutline.animate({ left: `${posX}px`, top: `${posY}px` }, { duration: 500, fill: "forwards" });
+        });
+
+        // Scroll Reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Music Logic
+        const music = document.getElementById('bg-music');
+        const btn = document.getElementById('music-btn');
+        let isPlaying = false;
+        function toggleMusic() {
+            if (isPlaying) { music.pause(); btn.innerHTML = '<i class="fas fa-music text-xs"></i>'; } 
+            else { music.play(); btn.innerHTML = '<i class="fas fa-pause text-xs"></i>'; }
+            isPlaying = !isPlaying;
+        }
+    </script>
+</body>
+</html>
